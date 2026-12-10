@@ -28,21 +28,22 @@
 03:10 수도 요금 환급 (물값 30%)
 03:32 쓰레기 요금 환급 (통 크기별)
 04:04 코업(Co-op) 지원금
-04:40 신청 방법 – 해마다, 우편·팩스
-04:54 준비 서류 3가지
-05:24 세금 신고가 먼저
-05:41 마감과 결과
-06:13 다른 도시 (브램턴·미시사가 12월 31일 마감)
-06:50 주 정부 시니어 재산세 지원금
-07:06 정리
-07:41 마무리
+04:23 코업 신청서 작성법
+05:28 신청 방법 – 해마다, 우편·팩스
+05:42 준비 서류 3가지
+06:11 세금 신고가 먼저
+06:29 마감과 결과
+07:01 다른 도시 (브램턴·미시사가 12월 31일 마감)
+07:37 주 정부 시니어 재산세 지원금
+07:54 정리
+08:29 마무리
 
 📮 신청 방법 (토론토 시)
 - 해마다 새로 신청해야 합니다. 2026년분 신청은 마감됐고, 2027년분은 2027년 봄에 다시 열립니다.
 - 우편: City of Toronto, Revenue Services, Property Tax Rebates, 5100 Yonge St., Toronto, ON M2N 5V7
 - 팩스: 416-696-3623
 - 첨부 서류: CRA 세금 신고 결과 통지서(Notice of Assessment/Reassessment, 집에 사는 집주인 모두와 배우자 것), 처음 신청 시 나이 증명(출생증명서·운전면허증), 해당 시 GIS·배우자 수당·연금·장애 급여 증명
-- 코업(Co-op) 지원금은 별도 종이 신청서가 있습니다(우편·팩스·시청 창구 접수).
+- 코업(Co-op) 지원금은 별도 종이 신청서가 있습니다(우편·팩스·시청 창구 접수). 처음 신청이라면 코업 거주 계약서(Co-Operative Occupancy Agreement) 사본도 함께 내야 합니다.
 - 신청 안내: https://www.toronto.ca/services-payments/property-taxes-utilities/property-tax/property-tax-water-solid-waste-relief-and-rebate-programs/property-tax-and-utility-relief-program/
 - 코업 지원금: https://www.toronto.ca/services-payments/property-taxes-utilities/property-tax/property-tax-water-solid-waste-relief-and-rebate-programs/co-operative-housing-grant-program/
 

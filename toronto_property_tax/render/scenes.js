@@ -170,8 +170,61 @@ SC[10] = (t, s, e) => {
   card(960, 640, 340, 260, '$200', '수도', C.cyan, t, k('200달러'), { hs: 80, ss: 34 });
   card(1360, 640, 340, 260, '$163', '쓰레기', C.amber, t, k('163달러'), { hs: 80, ss: 34 });
 };
+
+// 11 co-op application form walkthrough (mock-up of the 2026 Co-operative Housing Grant Program application)
+function box(x, y, on, t, t0) { ctx.save(); ctx.strokeStyle = '#1b2433'; ctx.lineWidth = 3; ctx.strokeRect(x - 13, y - 13, 26, 26); ctx.restore(); if (on && t > t0) { ctx.save(); ctx.strokeStyle = '#0a8f4f'; ctx.lineWidth = 5; ctx.lineCap = 'round'; const k = E.out(P(t, t0, .35)); ctx.beginPath(); ctx.moveTo(x - 9, y); ctx.lineTo(x - 2, y + 8 * Math.min(1, k * 2)); if (k > .5) ctx.lineTo(x - 2 + 13 * (k - .5) * 2, y + 8 - 18 * (k - .5) * 2); ctx.stroke(); ctx.restore(); if (k < .1) cue('blip', t0); } }
+function fieldLine(x, y, w, lab, val, t, t0) { text(lab, x, y - 30, 17, { w: 600, align: 'left', color: '#55607a' }); line(x, y + 14, x + w, y + 14, '#9aa3b5', 2); if (val && t > t0) text(val, x + 8, y + 2, 24, { w: 700, align: 'left', color: '#1a3d8f', alpha: E.out(P(t, t0, .4)) }); }
 SC[11] = (t, s, e) => {
   const k = k_(11);
+  const ka = E.out(P(t, s, .6)); if (ka <= 0) return;
+  ctx.save(); ctx.globalAlpha *= ka;
+  const X = 640, Y = 140, PW = 1060, PH = 760;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 30; ctx.fillStyle = '#f4f1ea'; ctx.fillRect(X, Y + (1 - ka) * 40, PW, PH); ctx.restore();
+  text('Application', X + PW - 30, Y + 36, 22, { w: 800, align: 'right', color: '#1b2433' });
+  text('2026 Co-operative Housing Grant Program', X + PW - 30, Y + 66, 20, { w: 700, align: 'right', color: '#1b2433' });
+  // section 1
+  const t1 = k('시니어인지'), t1b = k('지원금에');
+  text('I am applying as a low income', X + 30, Y + 125, 20, { w: 600, align: 'left', color: '#1b2433' });
+  box(X + 360, Y + 125, true, t, t1 + .4); text('Senior', X + 382, Y + 125, 20, { w: 600, align: 'left', color: '#1b2433' });
+  box(X + 500, Y + 125, false, t, 0); text('Person with disabilities', X + 522, Y + 125, 20, { w: 600, align: 'left', color: '#1b2433' });
+  [['Property Tax Grant', 30], ['Water Grant', 330], ['Solid Waste Grant', 560]].forEach(([l, dx], i) => { box(X + dx + 13, Y + 175, true, t, t1b + .3 + i * .25); text(l, X + dx + 36, Y + 175, 20, { w: 600, align: 'left', color: '#1b2433' }); });
+  // section 2
+  const t2 = k('이름과');
+  fieldLine(X + 30, Y + 270, 480, 'Applicant Name (First and Last)', 'Kim, Young-hee', t, t2);
+  fieldLine(X + 560, Y + 270, 220, 'Date of Birth (dd/mm/yyyy)', '15/03/1954', t, t2 + .5);
+  fieldLine(X + 820, Y + 270, 210, 'Telephone Number', '416-000-0000', t, t2 + .9);
+  fieldLine(X + 30, Y + 345, 620, 'Property Address', '123 Example St.', t, t2 + 1.3);
+  fieldLine(X + 30, Y + 420, 620, 'Housing Co-Operative Name', 'Example Co-op', t, t2 + 1.7);
+  // section 3
+  const t3 = k('배우자와');
+  fieldLine(X + 30, Y + 515, 560, 'Spouse Name', 'Kim, Chul-su', t, t3 + .3);
+  text('Resides at the Property', X + 650, Y + 495, 18, { w: 600, align: 'left', color: '#55607a' });
+  box(X + 663, Y + 525, true, t, k('같이 사는지')); text('Yes', X + 685, Y + 525, 20, { w: 600, align: 'left', color: '#1b2433' });
+  box(X + 763, Y + 525, false, t, 0); text('No', X + 785, Y + 525, 20, { w: 600, align: 'left', color: '#1b2433' });
+  // section 4
+  const t4 = k('서명하고');
+  text('Signature(s)', X + 30, Y + 600, 20, { w: 800, align: 'left', color: '#1b2433' });
+  fieldLine(X + 30, Y + 660, 560, 'Applicant - Primary Member', '~ Y. Kim', t, t4 + .2);
+  fieldLine(X + 650, Y + 660, 300, 'Date (dd/mm/yyyy)', '01/04/2027', t, t4 + .6);
+  fieldLine(X + 30, Y + 725, 560, 'Spouse (if applicable)', '~ C. Kim', t, t4 + .9);
+  // highlight + Korean labels
+  const S = [[t1, 95, 115, '① 신청 유형 · 지원금 체크'], [t2, 225, 225, '② 신청인 정보'], [t3, 470, 85, '③ 배우자 · 조합원'], [t4, 575, 175, '④ 서명 · 날짜']];
+  let cur = -1; S.forEach((q, i) => { if (t >= q[0] - .2) cur = i; });
+  S.forEach(([tt, yy, hh, lab], i) => {
+    const kk = E.out(P(t, tt - .2, .4)); if (kk <= 0) return; if (kk < .05) cue('pop', tt - .2);
+    const act = i === cur;
+    ctx.save(); ctx.globalAlpha *= act ? 1 : .45; ctx.strokeStyle = C.amber; ctx.lineWidth = act ? 5 : 2; ctx.strokeRect(X + 10, Y + yy, PW - 20, hh); ctx.restore();
+    chip(lab, 320, Y + yy + hh / 2, 30, act ? { bg: C.amber, color: C.bg0 } : DARKCHIP(C.muted));
+  });
+  const tb = k('생년월일은'); const kb = E.out(P(t, tb, .4));
+  if (kb > 0 && t < t3) { ctx.save(); ctx.globalAlpha *= kb; panel(X + 520, Y + 290, 330, 60, { r: 12, fill: C.red, stroke: null }); text('dd/mm/yyyy = 일/월/년', X + 685, Y + 320, 26, { w: 900, color: C.white }); ctx.restore(); }
+  const tm = k('우편이나'); popChip('서류 첨부 → 우편 · 팩스', 1170, Y + PH - 30, 34, t, tm, { bg: C.green, color: C.bg0 });
+  const tf = k('처음 신청하신다면'); const kf = E.out(P(t, tf, .4));
+  if (kf > 0) { ctx.save(); ctx.globalAlpha *= kf; panel(X + 120, Y + 300, PW - 240, 150, { r: 20, fill: 'rgba(12,18,32,.95)', stroke: C.amber, lw: 4 }); text('처음 신청이라면', X + PW / 2, Y + 345, 34, { w: 800, color: C.amber }); text('코업 거주 계약서 사본도 함께!', X + PW / 2, Y + 405, 44, { w: 900, color: C.white }); ctx.restore(); cue('stamp', tf); }
+  ctx.restore();
+};
+SC[12] = (t, s, e) => {
+  const k = k_(12);
   const a = vis(t, s, k('이제'), .4, .4);
   if (a > 0) {
     ctx.save(); ctx.globalAlpha *= a;
@@ -183,24 +236,24 @@ SC[11] = (t, s, e) => {
   const b = vis(t, k('이제'), e, .4, .3);
   if (b > 0) { ctx.save(); ctx.globalAlpha *= b; title('신청 방법', 480, 100, t, k('이제')); ctx.restore(); if (t >= k('이제')) cue('impact', k('이제')); }
 };
-SC[12] = (t, s, e) => {
-  const k = k_(12);
+SC[13] = (t, s, e) => {
+  const k = k_(13);
   stampC('해마다 새로 신청', W / 2, 300, 70, t, k('해마다'));
   label('작년에 받았어도, 다시 안 하면 끊김', W / 2, 430, 40, t, k('끊기거든요'), { color: C.white, w: 700 });
   const tu = k('우편'); const ku = pop(t, tu, .5); if (ku > 0) { cue('pop', tu); withT(700, 620, ku, 0, 1, () => { envelope(0, 0, 1.1, C.cyan); text('우편', 0, 90, 40, { w: 800, color: C.cyan }); }); }
   const tf = k('팩스'); const kf = pop(t, tf, .5); if (kf > 0) { cue('pop', tf); withT(1220, 620, kf, 0, 1, () => { panel(-70, -50, 140, 100, { r: 10, stroke: C.cyan, lw: 5, fill: 'rgba(0,0,0,0)' }); text('FAX', 0, 2, 36, { w: 900, color: C.cyan }); text('팩스', 0, 90, 40, { w: 800, color: C.cyan }); }); }
   label('주소 · 팩스 번호는 설명란에', W / 2, 850, 38, t, k('설명란'), { color: C.amber, w: 800 });
 };
-SC[13] = (t, s, e) => {
-  const k = k_(13);
+SC[14] = (t, s, e) => {
+  const k = k_(14);
   title('준비할 서류 3가지', 210, 60, t, s + .1);
   card(400, 560, 480, 420, '세금 신고 결과 통지서', 'Notice of Assessment', C.amber, t, k('첫째'), { num: '1', hs: 34, ss: 28 });
   card(960, 560, 480, 420, '나이 증명', '출생증명서 · 운전면허증', C.cyan, t, k('둘째'), { num: '2', hs: 40, ss: 28 });
   card(1520, 560, 480, 420, '급여 증명', 'GIS · 배우자 수당 · 연금 · 장애 급여', C.green, t, k('셋째'), { num: '3', hs: 40, ss: 24 });
   label('집주인 모두 + 배우자 것', 400, 830, 30, t, k('모두와'), { color: C.white });
 };
-SC[14] = (t, s, e) => {
-  const k = k_(14);
+SC[15] = (t, s, e) => {
+  const k = k_(15);
   title('정말 중요한 것', 220, 60, t, s + .1, { color: C.red });
   popChip('세금 신고', 520, 450, 50, t, k('세금 신고를'), { bg: C.cyan, color: C.bg0 });
   arrow(680, 450, 820, 450, C.white, 6, E.out(P(t, k('나오잖아요'), .5)));
@@ -210,8 +263,8 @@ SC[14] = (t, s, e) => {
   const tx = k('안 하시는'); if (t > tx) { xmark(520, 450, 70, t, tx); cue('buzz', tx); }
   stampC('소득이 적을수록 세금 신고는 꼭!', W / 2, 720, 60, t, k('소득이 적을수록'));
 };
-SC[15] = (t, s, e) => {
-  const k = k_(15);
+SC[16] = (t, s, e) => {
+  const k = k_(16);
   const a = vis(t, s, k('승인되면'), .4, .4);
   if (a > 0) {
     ctx.save(); ctx.globalAlpha *= a;
@@ -232,8 +285,8 @@ SC[15] = (t, s, e) => {
     ctx.restore();
   }
 };
-SC[16] = (t, s, e) => {
-  const k = k_(16);
+SC[17] = (t, s, e) => {
+  const k = k_(17);
   title('다른 도시에 사신다면', 200, 58, t, s + .1);
   card(400, 420, 500, 230, '브램턴', '$590 · 12월 31일 마감', C.red, t, k('브램턴'), { hs: 50, ss: 32 });
   card(960, 420, 500, 230, '미시사가', '재산세 환급 · 12월 31일 마감', C.red, t, k('미시사가'), { hs: 50, ss: 30 });
@@ -242,31 +295,31 @@ SC[16] = (t, s, e) => {
   card(1240, 700, 500, 200, '본 · 리치먼드힐 · 오타와', '비슷한 제도 있음', C.cyan, t, k('본이나'), { hs: 38, ss: 30 });
   label('시청 홈페이지에서 "Property Tax Relief" 검색', W / 2, 860, 32, t, k('찾아보세요'), { color: C.amber, w: 700 });
 };
-SC[17] = (t, s, e) => {
-  const k = k_(17);
+SC[18] = (t, s, e) => {
+  const k = k_(18);
   title('주 정부 지원도 있어요', 230, 58, t, s + .1);
   label('온타리오 시니어 재산세 지원금 (64세 이상 집주인)', W / 2, 360, 38, t, k('64세'), { color: C.white, w: 700 });
   bigNum('최대 $500', W / 2, 500, 140, t, k('500달러'), C.green);
   popChip('세금 신고만 하면 신청', W / 2, 680, 44, t, k('세금 신고만'), { bg: C.green, color: C.bg0 });
   label('자세한 내용: 세금 신고 혜택 영상', W / 2, 800, 34, t, k('앞선'), { color: C.muted });
 };
-SC[18] = (t, s, e) => {
-  const k = k_(18);
-  title('정리', 200, 64, t, s + .1);
-  const L = [['토론토 집주인 · 65세 이상 또는 장애 급여', '65세'], ['집주인 + 배우자 소득 $62,000 이하', '6만'], ['재산세 취소·유예 + 수도·쓰레기 환급', '취소하거나'], ['해마다 신청 · 2027년분은 내년 봄', '해마다'], ['그 전에 세금 신고부터!', '세금 신고부터']];
-  L.forEach(([lab, kw], i) => { const tt = at(18, kw), kk = E.out(P(t, tt, .4)); if (kk <= 0) return; if (kk < .05) cue('pop', tt);
-    const y = 330 + i * 110; check(380, y, 24, t, tt, i === 4 ? C.amber : C.green); text(lab, 440, y, 42, { w: 800, align: 'left', alpha: kk, color: i === 4 ? C.amber : C.white }); });
-};
 SC[19] = (t, s, e) => {
   const k = k_(19);
-  const kp = pop(t, s + .2, .6); if (kp > 0) withT(520, 520, 2.6 * kp, 0, 1, () => I.person(C.amber));
-  label('노스욕 어머니', 520, 720, 40, t, s + .3, { color: C.amber, w: 800 });
-  [['올해 세금 신고', '세금 신고를'], ['내년 봄에 신청', '내년 봄에'], ['작은 쓰레기통으로', '쓰레기통도']].forEach(([lab, kw], i) => {
-    const tt = at(19, kw), kk = E.out(P(t, tt, .4)); if (kk <= 0) return; if (kk < .05) cue('pop', tt);
-    const y = 380 + i * 140; check(1000, y, 26, t, tt); text(lab, 1060, y, 50, { w: 900, align: 'left', alpha: kk }); });
+  title('정리', 200, 64, t, s + .1);
+  const L = [['토론토 집주인 · 65세 이상 또는 장애 급여', '65세'], ['집주인 + 배우자 소득 $62,000 이하', '6만'], ['재산세 취소·유예 + 수도·쓰레기 환급', '취소하거나'], ['해마다 신청 · 2027년분은 내년 봄', '해마다'], ['그 전에 세금 신고부터!', '세금 신고부터']];
+  L.forEach(([lab, kw], i) => { const tt = at(19, kw), kk = E.out(P(t, tt, .4)); if (kk <= 0) return; if (kk < .05) cue('pop', tt);
+    const y = 330 + i * 110; check(380, y, 24, t, tt, i === 4 ? C.amber : C.green); text(lab, 440, y, 42, { w: 800, align: 'left', alpha: kk, color: i === 4 ? C.amber : C.white }); });
 };
 SC[20] = (t, s, e) => {
   const k = k_(20);
+  const kp = pop(t, s + .2, .6); if (kp > 0) withT(520, 520, 2.6 * kp, 0, 1, () => I.person(C.amber));
+  label('노스욕 어머니', 520, 720, 40, t, s + .3, { color: C.amber, w: 800 });
+  [['올해 세금 신고', '세금 신고를'], ['내년 봄에 신청', '내년 봄에'], ['작은 쓰레기통으로', '쓰레기통도']].forEach(([lab, kw], i) => {
+    const tt = at(20, kw), kk = E.out(P(t, tt, .4)); if (kk <= 0) return; if (kk < .05) cue('pop', tt);
+    const y = 380 + i * 140; check(1000, y, 26, t, tt); text(lab, 1060, y, 50, { w: 900, align: 'left', alpha: kk }); });
+};
+SC[21] = (t, s, e) => {
+  const k = k_(21);
   const a = vis(t, s, k('도움이'), .4, .4);
   if (a > 0) {
     ctx.save(); ctx.globalAlpha *= a;

@@ -1,5 +1,5 @@
 const TOTAL = DATA.total;
-const CHAP = [[0, '프롤로그'], [2, '예를 들어'], [4, '네 가지 제도'], [5, '누가 받나'], [7, '조건 · 평가액'], [8, '수도 요금 환급'], [9, '쓰레기 요금 환급'], [10, '코업 지원금'], [12, '신청 방법'], [15, '마감 · 결과'], [16, '다른 도시'], [17, '주 정부 지원'], [18, '정리']];
+const CHAP = [[0, '프롤로그'], [2, '예를 들어'], [4, '네 가지 제도'], [5, '누가 받나'], [7, '조건 · 평가액'], [8, '수도 요금 환급'], [9, '쓰레기 요금 환급'], [10, '코업 지원금'], [11, '코업 신청서 작성법'], [13, '신청 방법'], [16, '마감 · 결과'], [17, '다른 도시'], [18, '주 정부 지원'], [19, '정리']];
 const HL = /(\d[\d,.]*%|\d[\d,.]*만 \d천 달러|\d[\d,.]*달러|\d[\d,.]*세제곱미터|\d[\d,.]*년|\d[\d,.]*세|\d[\d,.]*일|\d[\d,.]*월|재산세|수도 요금|쓰레기 요금|코업|세금 신고|Notice of Assessment|GIS|311)/g;
 function sceneIndex(t) { let pi = 0; for (let i = 0; i < DATA.ptimes.length; i++) if (t >= DATA.ptimes[i][0] - 0.02) pi = i; return pi; }
 function sceneStart(i) { return i === 0 ? 0 : DATA.ptimes[i][0]; }
@@ -11,7 +11,7 @@ const CLIPINFO = window.CLIPINFO || {};
 const CLIPMAP = {
   0: ['tp00_toronto-houses'], 1: ['tp01_phone-sofa'], 2: ['tp02_mailbox-bill'], 3: ['tp03_city-hall'], 4: ['tp04_kitchen-table'],
   5: ['tp05_couple-walk'], 7: ['tp07_house-exterior'], 8: ['tp08_water-tap'], 9: ['tp09_garbage-bins'], 10: ['tp10_coop-building'],
-  12: ['tp12_mail-envelope'], 14: ['tp14_tax-forms'], 15: ['tp15_calendar-spring'], 16: ['tp16_gta-skyline'], 19: ['tp19_mother-garden'],
+  13: ['tp12_mail-envelope'], 15: ['tp14_tax-forms'], 16: ['tp15_calendar-spring'], 17: ['tp16_gta-skyline'], 20: ['tp19_mother-garden'],
 };
 const CLIP_RATE = 0.6, CLIP_XF = 0.8, CLIP_FPS = 24;
 const FRAMES = new Map();
