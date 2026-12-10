@@ -49,7 +49,7 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Title,Pretendard Black,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,4,8,50,50,170,1
-Style: Sub,Pretendard ExtraBold,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&HD0000000,0,0,0,0,100,100,0,0,3,14,0,8,70,70,1230,1
+Style: Sub,Pretendard ExtraBold,66,&H00FFFFFF,&H00FFFFFF,&H28000000,&H28000000,0,0,0,0,100,100,0,0,3,16,0,8,70,70,1230,1
 Style: Brand,Pretendard Bold,40,&H00E6D2C8,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,3,0,2,50,50,150,1
 
 [Events]
