@@ -1,4 +1,5 @@
 const TOTAL = DATA.total;
+const NOSUB = location.search.includes('nosub');  // vertical Shorts: subtitles are added later, bigger
 const CHAP = [[0, '프롤로그'], [2, '예를 들어'], [4, '네 가지 제도'], [5, '누가 받나'], [7, '조건 · 평가액'], [8, '수도 요금 환급'], [9, '쓰레기 요금 환급'], [10, '코업 지원금'], [11, '코업 신청서 작성법'], [13, '신청 방법'], [16, '마감 · 결과'], [17, '다른 도시'], [18, '주 정부 지원'], [19, '정리']];
 const HL = /(\d[\d,.]*%|\d[\d,.]*만 \d천 달러|\d[\d,.]*달러|\d[\d,.]*세제곱미터|\d[\d,.]*년|\d[\d,.]*세|\d[\d,.]*일|\d[\d,.]*월|재산세|수도 요금|쓰레기 요금|코업|세금 신고|Notice of Assessment|GIS|311)/g;
 function sceneIndex(t) { let pi = 0; for (let i = 0; i < DATA.ptimes.length; i++) if (t >= DATA.ptimes[i][0] - 0.02) pi = i; return pi; }
@@ -80,7 +81,7 @@ function drawChrome(t, pi) {
   panel(W - 60 - m - 40, 40, m + 40, 46, { r: 23, fill: 'rgba(16,24,42,.8)', stroke: C.line });
   text(ch, W - 60 - m / 2 - 20, 64, 24, { w: 700, color: C.muted });
   ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(0, H - 6, W, 6);
-  ctx.fillStyle = C.red; ctx.fillRect(0, H - 6, W * clamp(t / TOTAL), 6);
+  if (!NOSUB) { ctx.fillStyle = C.red; ctx.fillRect(0, H - 6, W * clamp(t / TOTAL), 6); }
 }
 function render(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
@@ -94,7 +95,7 @@ function render(t) {
   const v = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   drawChrome(t, pi);
-  drawSubtitle(t);
+  if (!NOSUB) drawSubtitle(t);
   // fade in/out
   const f = Math.min(clamp(t / .8), clamp((TOTAL - t) / 1.5));
   if (f < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - f})`; ctx.fillRect(0, 0, W, H); }
