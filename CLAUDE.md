@@ -32,3 +32,9 @@ This repo stores the scripts, photos, thumbnails, YouTube text and render tools 
 - Subtitles: 62 px white on black box (user chose 62), ≤24 chars per line, from ElevenLabs character timestamps; deliver the .srt.
 - Deliverables: `<주제>.mp4`, `<주제>.srt`, `<주제>_thumbnail.jpg` (no person → big headline left, chart/line right, brand top-right), `<주제>_YouTube.txt` with [제목 후보], [설명란] (⏱ 타임라인, 자료 출처, AI 음성 고지), [태그], [고정 댓글].
 - AI video clips (fal.ai Kling, ~$0.07/s) are a paid step: show cost and get approval first.
+
+## Delivery (always, the user asked for this)
+- Put every finished video's files in ONE folder: `완성영상/<주제>/` with 본편 mp4, 썸네일.jpg, 유튜브_글_본편.txt, 자막.srt, 대본.txt, and `쇼츠/` + 유튜브_글_쇼츠.txt if Shorts were made. Commit it (each file < 100 MB; two-pass compress the 본편 to ~98 MB if needed).
+- Also make download ZIPs under 100 MB each (e.g. `완성영상/<주제>_1_본편.zip`, `<주제>_2_쇼츠.zip`), commit them with `git add -f`, and give the user the direct links `https://github.com/yoo8949-eng/ella/raw/main/<url-encoded path>` (repo is public; test each link returns 200). Clicking a link puts the file in their Downloads folder. The user often cannot find SendUserFile cards, so links are the main delivery; send the files as cards too.
+- The cloud cannot write to the user's PC Downloads folder (Remote Control folder not available to cloud sessions).
+- Shorts: `korea_demographics/tools/make_shorts.py RENDER_DIR MIX_WAV CONFIG_JSON OUTDIR` (vertical 1080x1920, title on top, big black-box subtitles); config lists paragraphs per Short.
